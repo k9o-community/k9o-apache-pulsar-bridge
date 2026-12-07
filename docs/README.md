@@ -1,6 +1,6 @@
 # Apache Pulsar Event Bridge
 
-Apache Pulsar Event Bridge (slug `apache-pulsar-bridge`) is an extension that declares the `pulsar` Event Bridge surface and the `databridge` stream grants that connect a Pulse Stream stream to Apache Pulsar. Records in a customer topic are brought into the bound Pulse Stream stream, and events of the bound stream are delivered to a customer topic. The platform's bridge runtime hosts the transport; the extension carries no code of its own. Subject and row-level security (RLS) come from the operator binding.
+Apache Pulsar Event Bridge (slug `apache-pulsar-bridge`) is an extension that declares the `pulsar` Event Bridge surface and the `databridge` stream grants that connect a Pulse Stream stream to Apache Pulsar. Records in a tenant topic are brought into the bound Pulse Stream stream, and events of the bound stream are delivered to a tenant topic. The platform's bridge runtime hosts the transport; the extension carries no code of its own. Subject and row-level security (RLS) come from the operator binding.
 
 ## Contents
 
@@ -74,7 +74,7 @@ The [usage guide](usage-guide.md) walks through the tasks. The `<org-slug>`, `<p
 | Platform | A project with the Event Bridge runtime. |
 | Operator binding | A stream binding that names this extension and its manifest version and is confined to the stream the bridge may use. |
 | Credentials | The credentials for Apache Pulsar, entered by an operator in the platform's credential custody. The extension never receives them. |
-| External account | An account on Apache Pulsar that can read from and write to a customer topic. |
+| External account | An account on Apache Pulsar that can read from and write to a tenant topic. |
 
 ## 4. Install and configure
 
@@ -102,7 +102,7 @@ The grants below are fixed by the manifest. The qualifier `*` means the stream i
 
 The extension stores nothing and creates no table. It holds no credential.
 
-What leaves the platform is decided by the bridge runtime and the operator binding, not by this extension: events of the bound stream go to a customer topic on Apache Pulsar, as JSON. Records read from a customer topic are written into the bound stream. The extension names no host: the endpoint comes from the binding.
+What leaves the platform is decided by the bridge runtime and the operator binding, not by this extension: events of the bound stream go to a tenant topic on Apache Pulsar, as JSON. Records read from a tenant topic are written into the bound stream. The extension names no host: the endpoint comes from the binding.
 
 ## 7. Limits
 

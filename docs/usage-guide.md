@@ -18,7 +18,7 @@ For integrators and operators. Each task starts from a project and ends in a res
 
 - A project (`<project-slug>`) and an operator who can install an extension and create a stream binding.
 - The stream `<stream-slug>` that the bridge will use.
-- An account on Apache Pulsar that can read from and write to a customer topic.
+- An account on Apache Pulsar that can read from and write to a tenant topic.
 
 **Steps**
 
@@ -28,7 +28,7 @@ For integrators and operators. Each task starts from a project and ends in a res
 
 **Check**
 
-- A record placed in a customer topic appears in `<stream-slug>`, and an event written to `<stream-slug>` appears in a customer topic.
+- A record placed in a tenant topic appears in `<stream-slug>`, and an event written to `<stream-slug>` appears in a tenant topic.
 
 **When it goes wrong**
 
@@ -41,8 +41,8 @@ For integrators and operators. Each task starts from a project and ends in a res
 
 **Goal:** Know what arrives, where it is stored and what leaves.
 
-- **Arrives from Apache Pulsar:** records from a customer topic. The bridge runtime writes them into the bound stream under the `write_stream` grant. Subject and row-level security (RLS) come from the operator binding.
-- **Leaves to Apache Pulsar:** events of the bound stream, read under the `read_stream` grant and delivered to a customer topic as JSON.
+- **Arrives from Apache Pulsar:** records from a tenant topic. The bridge runtime writes them into the bound stream under the `write_stream` grant. Subject and row-level security (RLS) come from the operator binding.
+- **Leaves to Apache Pulsar:** events of the bound stream, read under the `read_stream` grant and delivered to a tenant topic as JSON.
 - **Stored by the extension:** nothing. It creates no table and holds no credential.
 
 **Check:** the Check step of task 1 shows each direction the bridge declares.
@@ -75,7 +75,7 @@ The direction is part of the manifest: `both`. The grants match it exactly. Chan
 
 The extension holds no credential, so the extension and the binding stay as they are.
 
-**Check:** a new event reaches a customer topic.
+**Check:** a new event reaches a tenant topic.
 
 **When it goes wrong:** authentication fails when the new credentials belong to another account or lack the access described in [Requirements](README.md#3-requirements).
 
